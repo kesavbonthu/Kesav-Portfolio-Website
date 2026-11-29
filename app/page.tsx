@@ -45,7 +45,7 @@ export default function Home() {
   return (
     <>
       <HeroSection />
-      <Section id="projects" label="Selected work" title="Products with measurable impact">
+      <Section id="projects" label="Case studies" title="Platforms, applied AI, and workflow automation">
         <div className="work-list">
           {featured.map((project, index) => <ProjectCard key={project.slug} project={project} featured={index === 0} />)}
         </div>

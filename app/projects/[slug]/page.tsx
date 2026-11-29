@@ -22,16 +22,17 @@ export default async function ProjectDetailPage({ params }: Props) {
   const { slug } = await params;
   const project = projects.find((item) => item.slug === slug);
   if (!project) notFound();
+  const { caseStudy } = project;
 
   return (
     <article className="portfolio-container case-study">
       <Link href={project.company ? "/#projects" : "/#ai-projects"} className="case-back">
         <ArrowLeft size={16} aria-hidden="true" />
-        {project.company ? "Selected work" : "Personal projects"}
+        {project.company ? "Case studies" : "Personal projects"}
       </Link>
       <header>
-        <h1 className="section-heading">{project.title}</h1>
         {project.company && <p className="work-company">{project.company}</p>}
+        <h1 className="section-heading">{project.title}</h1>
         <p className="work-summary">{project.summary}</p>
       </header>
       {project.metrics.length > 0 && (
@@ -41,10 +42,44 @@ export default async function ProjectDetailPage({ params }: Props) {
           ))}
         </dl>
       )}
+      {caseStudy && (
+        <section>
+          <h2 className="text-xl font-semibold">Customer pain points</h2>
+          <p className="work-summary">{caseStudy.pain}</p>
+        </section>
+      )}
       <section>
-        <h2 className="text-xl font-semibold">My role</h2>
+        <h2 className="text-xl font-semibold">{caseStudy ? "My role and stakeholders" : "My role"}</h2>
         <p className="work-summary">{project.role}</p>
+        {caseStudy && (
+          <p className="work-summary"><strong className="font-semibold text-[color:var(--portfolio-ink)]">Stakeholders</strong> · {caseStudy.stakeholders}</p>
+        )}
       </section>
+      {caseStudy && (
+        <>
+          <section>
+            <h2 className="text-xl font-semibold">Key decisions and tradeoffs</h2>
+            <ul className="mt-3 divide-y divide-[color:var(--portfolio-border)] border-y border-[color:var(--portfolio-border)]">
+              {caseStudy.decisions.map(({ title, rationale }) => (
+                <li key={title} className="py-3">
+                  <h3 className="font-semibold">{title}</h3>
+                  <p className="work-summary">{rationale}</p>
+                </li>
+              ))}
+            </ul>
+          </section>
+          <section>
+            <h2 className="text-xl font-semibold">Delivery and validation</h2>
+            <p className="work-summary">{caseStudy.rollout}</p>
+          </section>
+          <section>
+            <h2 className="text-xl font-semibold">Skills leveraged</h2>
+            <ul className="work-tags">
+              {project.tags.map((tag) => <li key={tag}>{tag}</li>)}
+            </ul>
+          </section>
+        </>
+      )}
       {project.appUrl && (
         <a href={project.appUrl} target="_blank" rel="noopener noreferrer" className="hero-action hero-action-primary">
           Open app <ArrowUpRight size={16} aria-hidden="true" />
