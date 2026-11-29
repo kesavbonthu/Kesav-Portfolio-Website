@@ -1,28 +1,36 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Pause, Play } from "lucide-react";
 import { useReducedMotion } from "framer-motion";
 
-const roles = ["Product Manager", "AI Product Leader", "Technical PM"];
+const titles = ["Enterprise platforms", "Healthcare AI", "Developer automation"];
+const slots = [-2, -1, 0, 1, 2];
+
+function titleAt(position: number) {
+  return titles[((position % titles.length) + titles.length) % titles.length];
+}
 
 export default function RotatingRole() {
-  const [index, setIndex] = useState(0);
-  const [paused, setPaused] = useState(false);
+  const [activeTitle, setActiveTitle] = useState(0);
   const reduced = useReducedMotion();
   useEffect(() => {
-    if (paused || reduced) return;
-    const timer = setInterval(() => setIndex((value) => (value + 1) % roles.length), 3400);
+    if (reduced) return;
+    const timer = setInterval(() => {
+      if (!document.hidden) setActiveTitle((current) => current + 1);
+    }, 4200);
     return () => clearInterval(timer);
-  }, [paused, reduced]);
+  }, [reduced]);
+  const index = reduced ? 0 : activeTitle;
   return (
-    <div className="role-rotator">
-      <span className="role-dot" aria-hidden="true" />
-      <span className="sr-only">{roles.join(", ")}</span>
-      <span key={index} className="role-text" aria-hidden="true">{roles[index]}</span>
-      {!reduced && <button type="button" className="role-pause" aria-label={paused ? "Resume role animation" : "Pause role animation"} onClick={() => setPaused(!paused)}>
-        {paused ? <Play size={12} aria-hidden="true" /> : <Pause size={12} aria-hidden="true" />}
-      </button>}
+    <div className="title-switcher">
+      <span className="sr-only">{titles.join(", ")}</span>
+      <div className="title-frames" aria-hidden="true">
+        {slots.map((slot) => (
+          <div key={index + slot} className="title-slide" data-slot={slot}>
+            <span>{titleAt(index + slot)}</span>
+          </div>
+        ))}
+      </div>
     </div>
   );
 }

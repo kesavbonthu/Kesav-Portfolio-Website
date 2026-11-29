@@ -3,16 +3,19 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
-import { Menu, X } from "lucide-react";
-import ThemeToggle from "./ThemeToggle";
+import { MapPin, Menu, X } from "lucide-react";
+import { profile } from "@/data/profile";
 
 const navLinks = [
-  { href: "#top", label: "Home" },
-  { href: "#about", label: "Approach" },
-  { href: "#projects", label: "Case Studies" },
-  { href: "#ai-projects", label: "AI Projects" },
-  { href: "#experience", label: "Experience" },
+  { href: "#projects", label: "Work" },
+  { href: "#about", label: "About" },
+  { href: "#experience", label: "Work Experience" },
+  { href: "#contact", label: "Contact" },
 ];
+
+function NavLocation() {
+  return <span className="nav-location"><MapPin size={15} aria-hidden="true" />{profile.location}</span>;
+}
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
@@ -37,9 +40,9 @@ export default function Navbar() {
         <Link href="/#top" className="brand" onClick={() => setOpen(false)}><span className="brand-mark" aria-hidden="true">K.</span><span>Kesav Bonthu</span></Link>
         <ul className="desktop-nav">
           {navLinks.map((link) => <li key={link.href}><Link href={`/${link.href}`} aria-current={active === link.href ? "location" : undefined}>{link.label}</Link></li>)}
+          <li><NavLocation /></li>
         </ul>
         <div className="nav-actions">
-          <ThemeToggle />
           <button className="theme-toggle xl:hidden" onClick={() => setOpen(!open)} aria-label="Toggle menu" aria-expanded={open} aria-controls="mobile-navigation">
             {open ? <X size={20} /> : <Menu size={20} />}
           </button>
@@ -47,6 +50,7 @@ export default function Navbar() {
       </nav>
       {open && <div id="mobile-navigation" className="mobile-nav xl:hidden">
         {navLinks.map((link) => <Link key={link.href} href={`/${link.href}`} aria-current={active === link.href ? "location" : undefined} onClick={() => setOpen(false)}>{link.label}</Link>)}
+        <NavLocation />
       </div>}
     </header>
   );

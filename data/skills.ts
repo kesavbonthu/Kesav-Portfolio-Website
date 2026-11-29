@@ -1,3 +1,23 @@
+export const resumeSkills = [
+  {
+    category: "Product Management",
+    skills: [
+      "Product Strategy", "Roadmapping", "0-to-1 Product Development", "Product Discovery",
+      "User Research", "Product Lifecycle Management", "Prioritization & Trade-offs", "Product Analytics",
+      "A/B Testing", "OKRs", "KPIs", "PRDs", "Product Specs", "Cross-Functional Leadership",
+      "Stakeholder Management", "Go-to-Market Strategy", "Agile/Scrum", "Workflow Automation",
+    ],
+  },
+  {
+    category: "Technical",
+    skills: [
+      "Generative AI & LLMs", "AI Agents", "Agentic Workflows", "AI Evaluation & Guardrails", "RAG",
+      "Python", "SQL", "System Design & Architecture", "API Design & Integrations", "Release Automation",
+      "Java", "JavaScript", "React", "GraphQL",
+    ],
+  },
+];
+
 export interface SkillCategory {
   category: string;
   icon: string;

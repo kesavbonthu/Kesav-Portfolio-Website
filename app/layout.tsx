@@ -3,16 +3,16 @@ import type { Metadata } from "next";
 import "./globals.css";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
+import { profile } from "@/data/profile";
 
 const geist = Geist({ subsets: ["latin"], variable: "--font-geist", display: "swap" });
 
 export const metadata: Metadata = {
   title: {
-    default: "Kesav Bonthu | Product Manager",
+    default: `${profile.name} | ${profile.title}`,
     template: "%s | Kesav Bonthu",
   },
-  description:
-    "Portfolio of Kesav Bonthu, a product manager with experience across financial services, healthcare AI, enterprise platforms, and AI product development.",
+  description: profile.summary,
   keywords: [
     "Kesav Bonthu",
     "Product Manager",
@@ -30,8 +30,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     title: "Kesav Bonthu",
-    description:
-      "Portfolio of Kesav Bonthu, a product manager with experience across AI, enterprise products, and financial services.",
+    description: profile.summary,
     siteName: "Kesav Bonthu Portfolio",
   },
 };
@@ -42,10 +41,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${geist.variable} dark`} suppressHydrationWarning>
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: `(function(){try{var theme=localStorage.getItem("portfolio-theme-v2");document.documentElement.classList.toggle("dark",theme!=="light");}catch(e){}})();` }} />
-      </head>
+    <html lang="en" className={geist.variable}>
       <body className="portfolio-shell min-h-screen flex flex-col antialiased font-sans">
         <a className="skip-link" href="#main-content">Skip to content</a>
         <Navbar />
