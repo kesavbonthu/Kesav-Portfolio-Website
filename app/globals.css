@@ -393,12 +393,15 @@ button { cursor: pointer; }
 }
 
 .hero-section {
-  --portfolio-gutter: clamp(1rem, 2vw, 2rem);
   padding-block: clamp(2rem, 5vw, 4.5rem) clamp(2rem, 4vw, 3.5rem);
 }
 .hero-content { animation: introduction-in .45s cubic-bezier(.2,.75,.3,1) both; }
 @keyframes introduction-in { from { transform: translateY(7px); } to { transform: translateY(0); } }
-.hero-main { display: grid; gap: clamp(1rem, 2vw, 2rem); }
+.hero-main {
+  --portfolio-gutter: clamp(1rem, 2vw, 2rem);
+  display: grid;
+  gap: clamp(1rem, 2vw, 2rem);
+}
 .hero-identity { display: block; min-width: 0; }
 .hero-nameplate { width: fit-content; margin-inline: auto; text-align: start; }
 .hero-name {
@@ -431,7 +434,7 @@ button { cursor: pointer; }
   text-wrap: wrap;
 }
 .hero-details { display: grid; gap: 1.25rem 2rem; margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--portfolio-border); }
-.hero-copy { max-width: 65ch; display: grid; align-content: start; gap: .5rem; color: var(--portfolio-muted); line-height: 1.6; }
+.hero-copy { color: var(--portfolio-muted); line-height: 1.6; }
 .hero-actions { display: flex; flex-wrap: wrap; align-items: flex-start; align-content: flex-start; gap: .75rem; }
 .hero-section .hero-action { border-radius: 4px; }
 .hero-action-primary { background: #fff; color: #000; }
@@ -506,8 +509,7 @@ button { cursor: pointer; }
 
 @media (min-width: 48rem) {
   .hero-main { grid-template-columns: minmax(0, 1fr) clamp(10rem, 17vw, 21rem); align-items: center; }
-  .hero-details { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
-  .hero-actions { justify-content: flex-end; }
+  .hero-details { grid-template-columns: minmax(0, 1fr) max-content; }
   .work-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .work-entry-featured { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); grid-template-rows: auto; align-items: end; }
   .approach-loop { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); }

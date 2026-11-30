@@ -7,8 +7,8 @@ import RotatingRole from "./RotatingRole";
 export default function HeroSection() {
   return (
     <section id="top" className="hero-section">
-      <div className="portfolio-container hero-content">
-          <div className="hero-main">
+      <div className="hero-content">
+          <div className="portfolio-container hero-main">
             <div className="hero-identity">
               <div className="hero-nameplate">
                 <h1 className="hero-name">{profile.name}</h1>
@@ -28,7 +28,7 @@ export default function HeroSection() {
             </div>
           </div>
 
-          <div className="hero-details">
+          <div className="portfolio-container hero-details">
             <div className="hero-copy">
               <p>{profile.summary}</p>
             </div>
