@@ -10,8 +10,10 @@ export default function HeroSection() {
       <div className="portfolio-container hero-content">
           <div className="hero-main">
             <div className="hero-identity">
-              <h1 className="hero-name">{profile.name}</h1>
-              <p className="hero-role">{profile.title}</p>
+              <div className="hero-nameplate">
+                <h1 className="hero-name">{profile.name}</h1>
+                <p className="hero-role">{profile.title}</p>
+              </div>
               <RotatingRole />
             </div>
             <div className="hero-headshot">

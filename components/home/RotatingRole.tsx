@@ -3,7 +3,17 @@
 import { useEffect, useState } from "react";
 import { useReducedMotion } from "framer-motion";
 
-const titles = ["Enterprise platforms", "Healthcare AI", "Developer automation"];
+const titles = [
+  "Enterprise Platforms",
+  "Healthcare AI",
+  "Developer Automation",
+  "Analytics Platform",
+  "Release Automation",
+  "Cross-functional Collaboration",
+  "Internal Platform PM",
+  "0 → 1 Products",
+  "Business Strategy",
+];
 const slots = [-2, -1, 0, 1, 2];
 
 function titleAt(position: number) {

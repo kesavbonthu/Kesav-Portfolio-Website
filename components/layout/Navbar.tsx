@@ -7,8 +7,9 @@ import { MapPin, Menu, X } from "lucide-react";
 import { profile } from "@/data/profile";
 
 const navLinks = [
+  { href: "#top", label: "About" },
   { href: "#projects", label: "Work" },
-  { href: "#about", label: "About" },
+  { href: "#about", label: "Product Approach" },
   { href: "#experience", label: "Work Experience" },
   { href: "#contact", label: "Contact" },
 ];
